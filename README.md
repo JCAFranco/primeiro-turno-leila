@@ -15,7 +15,7 @@ Jogo educativo sobre extintores: decidir e atuar em segurança perante um pequen
 ## Ficheiros
 
 - `index.html`: o jogo, feito em Twine 2 (formato SugarCube 2).
-- `abertura.mp4` e `abertura.webm`: o vídeo de abertura (50 segundos, com legendas), feito com Remotion.
+- `abertura.mp4` e `abertura.webm`: o vídeo de abertura (23 segundos, com legendas), com imagens e música geradas com Google Flow Music e montagem do autor; não está abrangido pela licença CC.
 - `abertura-capa.jpg`: a imagem de capa do vídeo.
 
 O jogo também funciona sem os ficheiros do vídeo. Nesse caso mostra um aviso e o texto da história.
