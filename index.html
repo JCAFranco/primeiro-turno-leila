@@ -104,7 +104,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 		<div id="init-lacking"><p>Browser lacks capabilities required to play.</p><p>Upgrade or switch to another browser.</p></div>
 		<div id="init-loading"><div>Loading&hellip;</div></div>
 	</div>
-	<!-- UUID://42A56E37-FBD5-45BA-B17F-404619191591// --><tw-storydata name="O primeiro turno da Leila" startnode="6" creator="Tweego" creator-version="2.1.1+81d1d71" ifid="42A56E37-FBD5-45BA-B17F-404619191591" zoom="1" format="SugarCube" format-version="2.37.3" options="" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">/* twine-user-stylesheet #1: "StoryStyle" */
+	<!-- UUID://42A56E37-FBD5-45BA-B17F-404619191591// --><tw-storydata name="O primeiro turno da Leila" startnode="9" creator="Tweego" creator-version="2.1.1+81d1d71" ifid="42A56E37-FBD5-45BA-B17F-404619191591" zoom="1" format="SugarCube" format-version="2.37.3" options="" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">/* twine-user-stylesheet #1: "StoryStyle" */
 :root {
 	--fundo: #fbfaf7;
 	--texto: #1f2933;
@@ -361,6 +361,9 @@ html body { background: radial-gradient(ellipse at top, #fff4e6 0%, #fbfaf7 40%)
 #app .caixa-certo, #app .caixa-info, #app .fb:not(:empty) { border-radius: 12px; animation: entrar 0.45s ease both; }
 #app .caixa-certo { display: flow-root; }
 
+/* Pergunta de abertura, depois do vídeo */
+#app .gancho { font-size: 1.25rem; font-weight: bold; color: #1f2933; margin: 1rem 0; }
+
 /* Vídeo de abertura */
 #app .video-abertura { margin: 0.8rem 0 1.2rem; }
 #app .video-abertura video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0a0e16; border-radius: 16px; box-shadow: 0 10px 28px rgba(27, 35, 51, 0.28); }
@@ -405,7 +408,105 @@ html body { background: radial-gradient(ellipse at top, #fff4e6 0%, #fbfaf7 40%)
 	#app *, #app *::before, #app *::after { animation: none !important; transition: none !important; }
 	#palco .apagado .fios-fumo { opacity: 0.8; }
 	.figura .an-pino { transform: translateX(22px); }
-}</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* twine-user-script #1: "StoryScript" */
+}
+/* twine-user-stylesheet #3: "OusadoStyle" */
+/* ---------- Tema «turno da noite»: escuro, contrastado e mais ousado ---------- */
+html:root {
+	--fundo: #0d121d;
+	--texto: #eef1f5;
+	--suave: #b4bdc8;
+	--linha: #2c3648;
+	--vermelho: #e8590c;
+	--vermelho-escuro: #ff922b;
+	--verde: #69db7c;
+	--fundo-errado: #3a1515;
+	--fundo-certo: #10301c;
+	--foco: #ffd43b;
+	--cartao: #161d2b;
+	--cartao-2: #1d2638;
+	--brasa: linear-gradient(135deg, #ff922b 0%, #e8590c 45%, #c92a2a 100%);
+}
+html body { background: radial-gradient(ellipse 90% 60% at 50% -10%, #3b1d12 0%, #0d121d 55%) fixed; color: var(--texto); }
+html body #app { color: var(--texto); }
+
+/* Cabeçalho */
+html body #app #topo .marca { color: #ffffff; font-size: 1.15rem; letter-spacing: 0.01em; }
+html body #app #menu button.macro-button { background: transparent; color: var(--texto); border: 1px solid #3a4658; }
+html body #app #menu button.macro-button:hover { border-color: #ff922b; color: #ffffff; background: rgba(255, 146, 43, 0.08); }
+
+/* Títulos grandes */
+html body #app h1 { color: #ffffff; font-size: 2.1rem; line-height: 1.2; letter-spacing: -0.02em; }
+html body #app h1::after { width: 4.5rem; height: 6px; background: var(--brasa); }
+html body #app h2 { color: #ffd8a8; }
+html body #app p, html body #app li { color: var(--texto); }
+html body #app .gancho { color: #ffffff; font-size: 1.45rem; line-height: 1.35; }
+html body #app .pergunta { color: #ffffff; font-size: 1.2rem; }
+
+/* Botões principais: brasa */
+html body #app .passage button.macro-button { background: var(--brasa); border: none; color: #ffffff; box-shadow: 0 6px 22px rgba(232, 89, 12, 0.35); text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35); font-size: 1.05rem; }
+html body #app .passage button.macro-button:hover { background: var(--brasa); filter: brightness(1.08); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(232, 89, 12, 0.5); }
+
+/* Opções: cartões escuros com contorno de brasa */
+html body #app .opcoes .opcao, html body #app .passos .passo { background: var(--cartao); color: var(--texto); border: 2px solid #33405a; box-shadow: none; text-align: left; }
+html body #app .opcoes .opcao:hover:not(:disabled), html body #app .passos .passo:hover:not(:disabled) { background: var(--cartao-2); border-color: #ff922b; box-shadow: 0 0 0 3px rgba(255, 146, 43, 0.18); transform: translateY(-2px); }
+html body #app .passage button.opcao.opcao-errada:disabled { background: var(--fundo-errado); color: #ffc9c9; border-color: #c92a2a; }
+html body #app .passage button.passo.passo-feito:disabled { background: var(--fundo-certo); color: #b2f2bb; border-color: #2f9e44; }
+
+/* Explicações e caixas */
+html body #app .fb-errado { background: var(--fundo-errado); border-color: #c92a2a; color: #ffe3e3; }
+html body #app .fb-certo, html body #app .caixa-certo { background: var(--fundo-certo); border-color: #2f9e44; color: #d3f9d8; }
+html body #app .fb-titulo { color: #ffffff; }
+html body #app .caixa-info { background: var(--cartao); border-color: #33405a; color: var(--texto); box-shadow: none; }
+html body #app .caixa-info .fb-titulo { color: #ffd8a8; }
+
+/* Painel do topo */
+html body #app .hud-in { background: rgba(22, 29, 43, 0.92); border: 1px solid #2c3648; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); backdrop-filter: blur(6px); }
+html body #app .hud-prova { color: #ffd8a8; }
+html body #app .barra { background: #0d121d; box-shadow: inset 0 0 0 1px #2c3648; }
+html body #app .chip-insig { background: #2b2210; border-color: #f2c200; color: #ffe8a3; }
+html body #app .insignia { background: #2b2210; border-color: #f2c200; color: #ffe8a3; }
+
+/* Glossário */
+html body #app .termo { color: #ffd8a8; border-bottom-color: #ff922b; background: transparent; }
+html body #app .termo:hover { color: #ffffff; background: rgba(255, 146, 43, 0.12); }
+
+/* Figuras e palco */
+html body #app .figura figcaption, html body #app #palco figcaption, html body #app .video-abertura figcaption { color: var(--suave); }
+html body #app #palco .palco-tela, html body #app .video-abertura video { box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px #2c3648; }
+html body #app .figura svg { border-radius: 12px; }
+
+/* Personagens: balões claros, como banda desenhada */
+html body #app .balao { border-color: #0d121d; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+html body #app .balao .dito { color: #1f2933; }
+html body #app .balao .quem { color: #b3261e; }
+html body #app .fala-rui .balao .quem { color: #1a4fa0; }
+html body #app .fala .avatar { box-shadow: 0 0 0 3px #ff922b, 0 6px 18px rgba(0, 0, 0, 0.4); }
+
+/* Medalha */
+html body #app .medalha-cartao { background: linear-gradient(135deg, #2b2210, #1d1a10 60%, #2b1a10); border-color: #f2c200; box-shadow: 0 10px 30px rgba(242, 194, 0, 0.2); }
+html body #app .medalha-titulo { color: #ffd43b; }
+html body #app .medalha-nome { color: #ffffff; }
+html body #app .medalha-porque { color: var(--texto); }
+
+/* Ordenação, formulário e rodapé */
+html body #app .sequencia { background: var(--cartao); border-color: #33405a; }
+html body #app .sequencia li { color: var(--texto); }
+html body #app .sequencia li.preenchido { color: #8ce99a; }
+html body #app textarea { background: var(--cartao); color: var(--texto); border-color: #33405a; }
+html body #app label { color: var(--texto); }
+html body #app #rodape, html body #app #rodape p { color: var(--suave); border-top-color: #2c3648; }
+html body #app a, html body #app a.link-external { color: #ffc078; }
+html body #app .video-abertura.sem-video .video-falta { background: var(--cartao); border-color: #33405a; }
+
+/* Janelas (glossário, créditos) */
+html body #ui-dialog { background: #161d2b; color: var(--texto); border: 1px solid #2c3648; }
+html body #ui-dialog-titlebar { background: #0d121d; color: #ffffff; }
+html body #ui-dialog-body, html body #ui-dialog-body p, html body #ui-dialog-body li { color: var(--texto); }
+html body #ui-dialog-body a { color: #ffc078; }
+html body #ui-dialog-body .macro-button, html body #ui-dialog-close { color: #ffffff; background: transparent; }
+
+/* Foco sempre visível */
+html body #app button:focus-visible, html body #app a:focus-visible, html body #app .termo:focus-visible { outline: 3px solid #ffd43b; outline-offset: 3px; }</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* twine-user-script #1: "StoryScript" */
 /* O primeiro turno da Leila — João Franco, 2026. CC BY-NC-SA 4.0 */
 $('html').attr('lang', 'pt-PT');
 
@@ -524,7 +625,7 @@ Macro.add('errado', {
 			v.errosProva += 1;
 			if (v.prova === 3) { v.p3primeira = false; }
 			setup.addFogo(dano);
-			setup.feedback('errado', 'Ainda não. O fogo subiu ' + dano + '%.', fb);
+			setup.feedback('errado', 'Esta não é a melhor decisão. O fogo subiu ' + dano + '%.', fb);
 			setup.verificarEvacuacao();
 		});
 		$b.appendTo(this.output);
@@ -592,7 +693,7 @@ Macro.add('ordenar', {
 					v.erros += 1;
 					v.errosProva += 1;
 					setup.addFogo(10);
-					setup.feedback('errado', 'Ainda não é este. O fogo subiu 10%.', esperado.dica);
+					setup.feedback('errado', 'Este não é o passo seguinte. O fogo subiu 10%.', esperado.dica);
 					setup.verificarEvacuacao();
 				}
 			});
@@ -868,8 +969,8 @@ setup.passosAnimados = {
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="3" name="Menu" tags="" position="350,100" size="100,100">&lt;&lt;button &quot;Como jogar&quot;&gt;&gt;&lt;&lt;run Dialog.create(&quot;Como jogar&quot;); Dialog.wiki(Story.get(&quot;ComoJogarTexto&quot;).text); Dialog.open()&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;&lt;button &quot;Glossário&quot;&gt;&gt;&lt;&lt;run Dialog.create(&quot;Glossário&quot;); Dialog.wiki(Story.get(&quot;GlossarioTexto&quot;).text); Dialog.open()&gt;&gt;&lt;&lt;/button&gt;&gt;
 &lt;&lt;button &quot;Créditos e licença&quot;&gt;&gt;&lt;&lt;run Dialog.create(&quot;Créditos e licença&quot;); Dialog.wiki(Story.get(&quot;CreditosTexto&quot;).text); Dialog.open()&gt;&gt;&lt;&lt;/button&gt;&gt;
-&lt;&lt;button &quot;Recomeçar&quot;&gt;&gt;&lt;&lt;run Engine.restart()&gt;&gt;&lt;&lt;/button&gt;&gt;</tw-passagedata><tw-passagedata pid="4" name="HUD" tags="" position="475,100" size="100,100">&lt;&lt;if $prova gt 0&gt;&gt;&lt;div class=&quot;hud-in&quot;&gt;&lt;span class=&quot;hud-prova&quot;&gt;Prova &lt;&lt;= $prova&gt;&gt; de 3&lt;/span&gt;&lt;span class=&quot;hud-fogo&quot;&gt;&lt;svg class=&quot;ico-chama&quot; viewBox=&quot;0 0 24 28&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M12 0 C9 6 2 9 3 17 C4 24 9 28 12 28 C15 28 20 24 21 17 C22 9 15 6 12 0Z&quot; fill=&quot;#e8590c&quot;/&gt;&lt;path d=&quot;M12 10 C10 14 7 16 8 21 C9 25 11 26 12 26 C13 26 15 25 16 21 C17 16 14 14 12 10Z&quot; fill=&quot;#ffd43b&quot;/&gt;&lt;/svg&gt;&lt;span id=&quot;rotulo-fogo&quot;&gt;Fogo&lt;/span&gt;&lt;span class=&quot;barra&quot; role=&quot;progressbar&quot; aria-labelledby=&quot;rotulo-fogo&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; @aria-valuenow=&quot;$fogo&quot; @aria-valuetext=&quot;&#39;Fogo a &#39; + $fogo + &#39; por cento&#39;&quot;&gt;&lt;span @class=&quot;&#39;enchimento &#39; + ($fogo gte 70 ? &#39;alto&#39; : ($fogo gte 40 ? &#39;medio&#39; : &#39;baixo&#39;))&quot; @style=&quot;&#39;display:block;width:&#39; + $fogo + &#39;%&#39;&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;hud-valor&quot;&gt;&lt;&lt;= $fogo&gt;&gt;%&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;hud-insig&quot;&gt;Insígnias: &lt;&lt;if $insignias.length is 0&gt;&gt;ainda nenhuma&lt;&lt;else&gt;&gt;&lt;&lt;for _i range $insignias&gt;&gt;&lt;span @class=&quot;&#39;chip-insig&#39; + (_i is setup.ultimaInsignia ? &#39; nova&#39; : &#39;&#39;)&quot;&gt;&lt;&lt;print setup.iconeMedalha&gt;&gt;&lt;&lt;= _i&gt;&gt;&lt;/span&gt;&lt;&lt;/for&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;/span&gt;&lt;/div&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;run setTimeout(function () { setup.ultimaInsignia = null; }, 1500)&gt;&gt;</tw-passagedata><tw-passagedata pid="5" name="Rodape" tags="" position="600,100" size="100,100">Recurso educacional aberto de João Franco (2026), licenciado com Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0). Abre «Créditos e licença» no menu para ver as fontes.</tw-passagedata><tw-passagedata pid="6" name="Inicio" tags="" position="725,100" size="100,100">&lt;&lt;set $cena to &quot;cozinha&quot;&gt;&gt;&lt;&lt;set $fogo to 25&gt;&gt;\
-&lt;h1&gt;O primeiro turno da Leila&lt;/h1&gt;\
+&lt;&lt;button &quot;Recomeçar&quot;&gt;&gt;&lt;&lt;run Engine.restart()&gt;&gt;&lt;&lt;/button&gt;&gt;</tw-passagedata><tw-passagedata pid="4" name="HUD" tags="" position="475,100" size="100,100">&lt;&lt;if $prova gt 0&gt;&gt;&lt;div class=&quot;hud-in&quot;&gt;&lt;span class=&quot;hud-prova&quot;&gt;Prova &lt;&lt;= $prova&gt;&gt; de 3&lt;/span&gt;&lt;span class=&quot;hud-fogo&quot;&gt;&lt;svg class=&quot;ico-chama&quot; viewBox=&quot;0 0 24 28&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;path d=&quot;M12 0 C9 6 2 9 3 17 C4 24 9 28 12 28 C15 28 20 24 21 17 C22 9 15 6 12 0Z&quot; fill=&quot;#e8590c&quot;/&gt;&lt;path d=&quot;M12 10 C10 14 7 16 8 21 C9 25 11 26 12 26 C13 26 15 25 16 21 C17 16 14 14 12 10Z&quot; fill=&quot;#ffd43b&quot;/&gt;&lt;/svg&gt;&lt;span id=&quot;rotulo-fogo&quot;&gt;Nível do fogo&lt;/span&gt;&lt;span class=&quot;barra&quot; role=&quot;progressbar&quot; aria-labelledby=&quot;rotulo-fogo&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; @aria-valuenow=&quot;$fogo&quot; @aria-valuetext=&quot;&#39;Nível do fogo: &#39; + $fogo + &#39; por cento&#39;&quot;&gt;&lt;span @class=&quot;&#39;enchimento &#39; + ($fogo gte 70 ? &#39;alto&#39; : ($fogo gte 40 ? &#39;medio&#39; : &#39;baixo&#39;))&quot; @style=&quot;&#39;display:block;width:&#39; + $fogo + &#39;%&#39;&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;hud-valor&quot;&gt;&lt;&lt;= $fogo&gt;&gt;%&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;hud-insig&quot;&gt;Insígnias: &lt;&lt;if $insignias.length is 0&gt;&gt;ainda nenhuma&lt;&lt;else&gt;&gt;&lt;&lt;for _i range $insignias&gt;&gt;&lt;span @class=&quot;&#39;chip-insig&#39; + (_i is setup.ultimaInsignia ? &#39; nova&#39; : &#39;&#39;)&quot;&gt;&lt;&lt;print setup.iconeMedalha&gt;&gt;&lt;&lt;= _i&gt;&gt;&lt;/span&gt;&lt;&lt;/for&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;/span&gt;&lt;/div&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;run setTimeout(function () { setup.ultimaInsignia = null; }, 1500)&gt;&gt;</tw-passagedata><tw-passagedata pid="5" name="Rodape" tags="" position="600,100" size="100,100">Recurso educacional aberto de João Franco (2026), licenciado com Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0). Abre «Créditos e licença» no menu para ver as fontes.</tw-passagedata><tw-passagedata pid="6" name="Inicio" tags="" position="725,100" size="100,100">&lt;&lt;set $cena to &quot;cozinha&quot;&gt;&gt;&lt;&lt;set $fogo to 25&gt;&gt;\
+&lt;h1&gt;Antes de começar&lt;/h1&gt;\
 &lt;p&gt;Um jogo sobre extintores: decidir e atuar em segurança perante um pequeno incêndio.&lt;/p&gt;\
 &lt;p&gt;Vais ajudar a Leila a enfrentar três pequenos incêndios na cozinha de um restaurante. Demora cerca de 10 minutos. Podes parar e repetir sempre que quiseres.&lt;/p&gt;\
 &lt;h2&gt;No fim do jogo, vais ser capaz de:&lt;/h2&gt;\
@@ -879,30 +980,33 @@ setup.passosAnimados = {
 &lt;li&gt;escolher o meio de extinção certo e saber o que nunca usar;&lt;/li&gt;\
 &lt;li&gt;usar um &lt;&lt;g &quot;extintor&quot;&gt;&gt; pela ordem certa, em 4 passos.&lt;/li&gt;\
 &lt;/ul&gt;\
-&lt;p class=&quot;limpar&quot;&gt;As palavras sublinhadas com pontos têm uma explicação simples e a tradução para inglês. Toca nelas para as ver.&lt;/p&gt;\
-&lt;div class=&quot;opcoes&quot;&gt;&lt;&lt;button &quot;Como se joga?&quot;&gt;&gt;&lt;&lt;goto &quot;ComoJogar&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;button &quot;Começar a história&quot;&gt;&gt;&lt;&lt;goto &quot;Historia&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="7" name="ComoJogar" tags="" position="850,100" size="100,100">&lt;h1&gt;Como se joga&lt;/h1&gt;\
+&lt;p class=&quot;limpar&quot;&gt;Clica ou toca nas palavras sublinhadas com pontos para veres uma explicação simples e a tradução em inglês.&lt;/p&gt;\
+&lt;div class=&quot;opcoes&quot;&gt;&lt;&lt;button &quot;Como jogar&quot;&gt;&gt;&lt;&lt;goto &quot;ComoJogar&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;button &quot;Começar a história&quot;&gt;&gt;&lt;&lt;goto &quot;Historia&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="7" name="ComoJogar" tags="" position="850,100" size="100,100">&lt;h1&gt;Como jogar&lt;/h1&gt;\
 &lt;&lt;include &quot;ComoJogarTexto&quot;&gt;&gt;\
 &lt;div class=&quot;opcoes&quot;&gt;&lt;&lt;button &quot;Começar a história&quot;&gt;&gt;&lt;&lt;goto &quot;Historia&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="8" name="ComoJogarTexto" tags="" position="975,100" size="100,100">&lt;ul&gt;\
 &lt;li&gt;&lt;strong&gt;Três provas.&lt;/strong&gt; A Leila vai enfrentar três fogos diferentes. Em cada prova, tomas as decisões por ela.&lt;/li&gt;\
-&lt;li&gt;&lt;strong&gt;Medidor de fogo.&lt;/strong&gt; No topo do ecrã vês a força do fogo. Uma decisão errada faz o fogo subir. Uma decisão certa acalma-o.&lt;/li&gt;\
+&lt;li&gt;&lt;strong&gt;Nível do fogo.&lt;/strong&gt; No topo do ecrã está o nível do fogo. Uma decisão errada faz o nível subir; uma decisão certa fá-lo descer.&lt;/li&gt;\
 &lt;li&gt;&lt;strong&gt;Se o fogo chegar aos 100%&lt;/strong&gt;, já não é seguro combater: a Leila tem de sair e pedir ajuda. Também se aprende com isso, e a história continua.&lt;/li&gt;\
-&lt;li&gt;&lt;strong&gt;Feedback.&lt;/strong&gt; Depois de cada escolha, explicamos porquê. Uma opção errada fica bloqueada e podes tentar outra.&lt;/li&gt;\
+&lt;li&gt;&lt;strong&gt;Explicações.&lt;/strong&gt; Cada escolha tem uma explicação. Uma opção errada fica bloqueada e podes escolher outra.&lt;/li&gt;\
 &lt;li&gt;&lt;strong&gt;Insígnias.&lt;/strong&gt; Há três insígnias para ganhar: «Olho de bombeiro», «Mãos firmes» e «Primeiro, a segurança».&lt;/li&gt;\
 &lt;li&gt;&lt;strong&gt;Glossário.&lt;/strong&gt; As palavras sublinhadas com pontos explicam termos técnicos, também em inglês. O glossário completo está no menu.&lt;/li&gt;\
 &lt;li&gt;&lt;strong&gt;Sem pressa.&lt;/strong&gt; Não há tempo a contar. Podes repetir o jogo para ganhar todas as insígnias.&lt;/li&gt;\
-&lt;/ul&gt;</tw-passagedata><tw-passagedata pid="9" name="Historia" tags="" position="1100,100" size="100,100">&lt;&lt;set $cena to &quot;&quot;&gt;&gt;&lt;&lt;set $fogo to 25&gt;&gt;\
+&lt;/ul&gt;</tw-passagedata><tw-passagedata pid="9" name="Abertura" tags="" position="1100,100" size="100,100">&lt;&lt;set $cena to &quot;&quot;&gt;&gt;\
 &lt;h1&gt;Sexta-feira, nove da noite&lt;/h1&gt;\
 &lt;figure class=&quot;video-abertura&quot;&gt;\
 &lt;video controls preload=&quot;metadata&quot; playsinline poster=&quot;abertura-capa.jpg&quot; aria-describedby=&quot;video-nota&quot; onerror=&quot;this.closest(&#39;figure&#39;).classList.add(&#39;sem-video&#39;)&quot;&gt;&lt;source src=&quot;abertura.mp4&quot; type=&quot;video/mp4&quot;&gt;&lt;source src=&quot;abertura.webm&quot; type=&quot;video/webm&quot; onerror=&quot;this.closest(&#39;figure&#39;).classList.add(&#39;sem-video&#39;)&quot;&gt;&lt;/video&gt;\
-&lt;figcaption&gt;Vídeo 1 — Abertura da história (50 segundos, com legendas). &lt;span id=&quot;video-nota&quot;&gt;O texto da história está logo a seguir: podes ler em vez de ver.&lt;/span&gt;&lt;/figcaption&gt;\
-&lt;p class=&quot;video-falta&quot;&gt;O vídeo de abertura não está disponível nesta cópia do jogo. A história está escrita logo a seguir.&lt;/p&gt;\
+&lt;figcaption&gt;Vídeo 1 — Abertura (50 segundos, com legendas). &lt;span id=&quot;video-nota&quot;&gt;Carrega no botão de reprodução. A história também está escrita mais à frente.&lt;/span&gt;&lt;/figcaption&gt;\
+&lt;p class=&quot;video-falta&quot;&gt;O vídeo de abertura não está disponível nesta cópia do jogo. A história está escrita mais à frente.&lt;/p&gt;\
 &lt;/figure&gt;\
+&lt;p class=&quot;gancho&quot;&gt;A Leila está sozinha na cozinha e o óleo está a arder. O que farias no lugar dela?&lt;/p&gt;\
+&lt;div class=&quot;opcoes&quot;&gt;&lt;&lt;button &quot;Quero ajudar a Leila&quot;&gt;&gt;&lt;&lt;goto &quot;Inicio&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="10" name="Historia" tags="" position="1225,100" size="100,100">&lt;&lt;set $cena to &quot;cozinha&quot;&gt;&gt;&lt;&lt;set $fogo to 25&gt;&gt;\
+&lt;h1&gt;Sexta-feira, nove da noite&lt;/h1&gt;\
 &lt;p&gt;O restaurante «A Brasa», em Lisboa, está cheio. A Leila chegou a Portugal há um mês e hoje, pela primeira vez, fica sozinha na cozinha: o Chefe Rui saiu para receber uma entrega na rua de trás. Ela ainda troca algumas palavras em português, mas já percebeu que, numa cozinha, cada segundo conta.&lt;/p&gt;\
 &lt;p&gt;De repente, o óleo da frigideira começa a fumegar e uma chama sobe até ao &lt;&lt;g &quot;exaustor&quot;&gt;&gt;. Na parede, um armário vermelho guarda quatro extintores e uma &lt;&lt;g &quot;manta ignífuga&quot;&gt;&gt;. Qual escolher? Combater ou sair?&lt;/p&gt;\
 &lt;p&gt;Tu decides pela Leila. Cada escolha certa acalma o fogo e dá-lhe confiança. Cada escolha errada faz o fogo crescer. E, se o fumo encher a cozinha, a decisão mais corajosa pode ser fechar a porta e ligar o &lt;&lt;g &quot;112&quot;&gt;&gt;.&lt;/p&gt;\
 &lt;p&gt;Esta noite, a Leila tem três provas. No fim, o Chefe Rui vai querer saber o que aconteceu.&lt;/p&gt;\
 &lt;&lt;fala &quot;leila&quot;&gt;&gt;Sozinha na cozinha… Respira, Leila. Tu consegues.&lt;&lt;/fala&gt;&gt;\
-&lt;div class=&quot;opcoes limpar&quot;&gt;&lt;&lt;button &quot;Começar a Prova 1&quot;&gt;&gt;&lt;&lt;goto &quot;P1&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="10" name="P1" tags="" position="1225,100" size="100,100">&lt;&lt;set $prova to 1&gt;&gt;&lt;&lt;set $fogo to 35&gt;&gt;&lt;&lt;set $cena to &quot;cozinha&quot;&gt;&gt;&lt;&lt;set $errosProva to 0&gt;&gt;&lt;&lt;run setup.atualizarHUD()&gt;&gt;\
+&lt;div class=&quot;opcoes limpar&quot;&gt;&lt;&lt;button &quot;Começar a Prova 1&quot;&gt;&gt;&lt;&lt;goto &quot;P1&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="11" name="P1" tags="" position="100,225" size="100,100">&lt;&lt;set $prova to 1&gt;&gt;&lt;&lt;set $fogo to 35&gt;&gt;&lt;&lt;set $cena to &quot;cozinha&quot;&gt;&gt;&lt;&lt;set $errosProva to 0&gt;&gt;&lt;&lt;run setup.atualizarHUD()&gt;&gt;\
 &lt;h1&gt;Prova 1 — A frigideira&lt;/h1&gt;\
 &lt;p&gt;O óleo arde dentro da frigideira. As chamas já chegam ao &lt;&lt;g &quot;exaustor&quot;&gt;&gt;. Antes de agir, a Leila tem de perceber o que está a arder.&lt;/p&gt;\
 &lt;&lt;fala &quot;leila&quot;&gt;&gt;Calma. Primeiro, perceber o que está a arder.&lt;&lt;/fala&gt;&gt;\
@@ -912,15 +1016,15 @@ setup.passosAnimados = {
 &lt;&lt;errado &quot;Classe B: líquidos inflamáveis&quot; 10&gt;&gt;Quase. O óleo é um líquido, mas os óleos e gorduras de cozinha têm uma classe própria: ardem a temperaturas muito altas e voltam a acender com facilidade.&lt;&lt;/errado&gt;&gt;\
 &lt;&lt;certo &quot;Classe F: óleos e gorduras de cozinha&quot; &quot;P1b&quot; 5&gt;&gt;&lt;&lt;/certo&gt;&gt;\
 &lt;/div&gt;\
-&lt;div id=&quot;fb&quot; class=&quot;fb&quot; tabindex=&quot;-1&quot;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="11" name="P1b" tags="" position="100,225" size="100,100">&lt;h1&gt;Prova 1 — A frigideira&lt;/h1&gt;\
-&lt;div class=&quot;caixa-certo&quot;&gt;&lt;p class=&quot;fb-titulo&quot;&gt;Certo! É um fogo da &lt;&lt;g &quot;classe F&quot;&gt;&gt;.&lt;/p&gt;&lt;p&gt;Os óleos e gorduras de cozinha precisam de meios de extinção próprios.&lt;/p&gt;&lt;/div&gt;\
+&lt;div id=&quot;fb&quot; class=&quot;fb&quot; tabindex=&quot;-1&quot;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="12" name="P1b" tags="" position="225,225" size="100,100">&lt;h1&gt;Prova 1 — A frigideira&lt;/h1&gt;\
+&lt;div class=&quot;caixa-certo&quot;&gt;&lt;p class=&quot;fb-titulo&quot;&gt;Correto! É um fogo da &lt;&lt;g &quot;classe F&quot;&gt;&gt;.&lt;/p&gt;&lt;p&gt;Os óleos e gorduras de cozinha precisam de meios de extinção próprios.&lt;/p&gt;&lt;/div&gt;\
 &lt;p class=&quot;pergunta&quot;&gt;O que faz a Leila primeiro?&lt;/p&gt;\
 &lt;div class=&quot;opcoes&quot;&gt;\
 &lt;&lt;errado &quot;Leva a frigideira para o lava-loiça&quot; 20&gt;&gt;Nunca. Mexer na frigideira espalha o óleo a arder e pode queimar a Leila.&lt;&lt;/errado&gt;&gt;\
 &lt;&lt;errado &quot;Deita um copo de água por cima&quot; 35&gt;&gt;Nunca! A água vai ao fundo do óleo quente, transforma-se em vapor de repente e faz saltar o óleo a arder. O fogo fica muito maior.&lt;&lt;/errado&gt;&gt;\
 &lt;&lt;certo &quot;Desliga o fogão&quot; &quot;P1c&quot; 10&gt;&gt;&lt;&lt;/certo&gt;&gt;\
 &lt;/div&gt;\
-&lt;div id=&quot;fb&quot; class=&quot;fb&quot; tabindex=&quot;-1&quot;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="12" name="P1c" tags="" position="225,225" size="100,100">&lt;h1&gt;Prova 1 — O armário vermelho&lt;/h1&gt;\
+&lt;div id=&quot;fb&quot; class=&quot;fb&quot; tabindex=&quot;-1&quot;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="13" name="P1c" tags="" position="350,225" size="100,100">&lt;h1&gt;Prova 1 — O armário vermelho&lt;/h1&gt;\
 &lt;div class=&quot;caixa-certo&quot;&gt;&lt;p class=&quot;fb-titulo&quot;&gt;Boa decisão!&lt;/p&gt;&lt;p&gt;Sem calor por baixo, o fogo deixa de crescer. Agora é preciso apagá-lo.&lt;/p&gt;&lt;/div&gt;\
 &lt;&lt;figura &quot;armario&quot; 2&gt;&gt;\
 &lt;p&gt;A Leila abre o armário vermelho da cozinha.&lt;/p&gt;\
@@ -932,7 +1036,7 @@ setup.passosAnimados = {
 &lt;&lt;certo &quot;Manta ignífuga&quot; &quot;P1fim&quot;&gt;&gt;&lt;&lt;set $p1meio to &quot;manta&quot;&gt;&gt;&lt;&lt;/certo&gt;&gt;\
 &lt;&lt;certo &quot;Extintor de classe F&quot; &quot;P1fim&quot;&gt;&gt;&lt;&lt;set $p1meio to &quot;classeF&quot;&gt;&gt;&lt;&lt;/certo&gt;&gt;\
 &lt;/div&gt;\
-&lt;div id=&quot;fb&quot; class=&quot;fb&quot; tabindex=&quot;-1&quot;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="13" name="P1fim" tags="" position="350,225" size="100,100">&lt;&lt;set $fogo to 0&gt;&gt;&lt;&lt;if $errosProva is 0&gt;&gt;&lt;&lt;run setup.darInsignia(&quot;Olho de bombeiro&quot;)&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;run setup.atualizarHUD()&gt;&gt;&lt;&lt;/if&gt;&gt;\
+&lt;div id=&quot;fb&quot; class=&quot;fb&quot; tabindex=&quot;-1&quot;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="14" name="P1fim" tags="" position="475,225" size="100,100">&lt;&lt;set $fogo to 0&gt;&gt;&lt;&lt;if $errosProva is 0&gt;&gt;&lt;&lt;run setup.darInsignia(&quot;Olho de bombeiro&quot;)&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;run setup.atualizarHUD()&gt;&gt;&lt;&lt;/if&gt;&gt;\
 &lt;h1&gt;Prova 1 — Fogo apagado&lt;/h1&gt;\
 &lt;div class=&quot;caixa-certo&quot;&gt;\
 &lt;&lt;if $p1meio is &quot;manta&quot;&gt;&gt;\
@@ -948,7 +1052,7 @@ setup.passosAnimados = {
 &lt;&lt;else&gt;&gt;\
 &lt;p&gt;Desta vez não ganhaste a insígnia «Olho de bombeiro». Podes tentar outra vez no fim.&lt;/p&gt;\
 &lt;&lt;/if&gt;&gt;\
-&lt;div class=&quot;opcoes&quot;&gt;&lt;&lt;button &quot;Continuar para a Prova 2&quot;&gt;&gt;&lt;&lt;goto &quot;P2&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="14" name="P2" tags="" position="475,225" size="100,100">&lt;&lt;set $prova to 2&gt;&gt;&lt;&lt;set $fogo to 30&gt;&gt;&lt;&lt;set $cena to &quot;armazem&quot;&gt;&gt;&lt;&lt;set $errosProva to 0&gt;&gt;&lt;&lt;run setup.atualizarHUD()&gt;&gt;\
+&lt;div class=&quot;opcoes&quot;&gt;&lt;&lt;button &quot;Continuar para a Prova 2&quot;&gt;&gt;&lt;&lt;goto &quot;P2&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="15" name="P2" tags="" position="600,225" size="100,100">&lt;&lt;set $prova to 2&gt;&gt;&lt;&lt;set $fogo to 30&gt;&gt;&lt;&lt;set $cena to &quot;armazem&quot;&gt;&gt;&lt;&lt;set $errosProva to 0&gt;&gt;&lt;&lt;run setup.atualizarHUD()&gt;&gt;\
 &lt;h1&gt;Prova 2 — O armazém&lt;/h1&gt;\
 &lt;p&gt;Meia hora depois, um empregado de mesa grita: sai fumo do armazém! Um caixote de cartão, encostado ao caixote do lixo, está a arder. As chamas ainda são pequenas, o fumo é pouco e a porta está livre atrás da Leila.&lt;/p&gt;\
 &lt;&lt;fala &quot;leila&quot;&gt;&gt;Outra vez? Respira. Pensa antes de agir.&lt;&lt;/fala&gt;&gt;\
@@ -958,8 +1062,8 @@ setup.passosAnimados = {
 &lt;&lt;errado &quot;Vai logo buscar um extintor, sem dizer nada a ninguém&quot; 15&gt;&gt;É arriscado. Antes de combater, alguém tem de ligar 112 e avisar quem está por perto. Se o fogo crescer, a ajuda já vem a caminho.&lt;&lt;/errado&gt;&gt;\
 &lt;&lt;errado &quot;Abre a janela do armazém para sair o fumo&quot; 15&gt;&gt;Não. Abrir janelas dá mais ar ao fogo e ajuda-o a crescer.&lt;&lt;/errado&gt;&gt;\
 &lt;/div&gt;\
-&lt;div id=&quot;fb&quot; class=&quot;fb&quot; tabindex=&quot;-1&quot;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="15" name="P2b" tags="" position="600,225" size="100,100">&lt;h1&gt;Prova 2 — O segundo armário&lt;/h1&gt;\
-&lt;div class=&quot;caixa-certo&quot;&gt;&lt;p class=&quot;fb-titulo&quot;&gt;Certo!&lt;/p&gt;&lt;p&gt;O socorro já foi chamado e o Chefe Rui vem a caminho. Agora a Leila pode combater este fogo pequeno.&lt;/p&gt;&lt;/div&gt;\
+&lt;div id=&quot;fb&quot; class=&quot;fb&quot; tabindex=&quot;-1&quot;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="16" name="P2b" tags="" position="725,225" size="100,100">&lt;h1&gt;Prova 2 — O segundo armário&lt;/h1&gt;\
+&lt;div class=&quot;caixa-certo&quot;&gt;&lt;p class=&quot;fb-titulo&quot;&gt;Correto!&lt;/p&gt;&lt;p&gt;O socorro já foi chamado e o Chefe Rui vem a caminho. Agora a Leila pode combater este fogo pequeno.&lt;/p&gt;&lt;/div&gt;\
 &lt;p&gt;No armazém há outro armário com três extintores: água, pó químico ABC e CO2. Arde cartão: é um fogo da &lt;&lt;g &quot;classe A&quot;&gt;&gt;.&lt;/p&gt;\
 &lt;p class=&quot;pergunta&quot;&gt;Que extintor escolhe a Leila?&lt;/p&gt;\
 &lt;div class=&quot;opcoes&quot;&gt;\
@@ -967,7 +1071,7 @@ setup.passosAnimados = {
 &lt;&lt;certo &quot;Extintor de pó químico ABC&quot; &quot;P2c&quot; 5&gt;&gt;&lt;&lt;set $p2agente to &quot;pó químico ABC&quot;&gt;&gt;&lt;&lt;/certo&gt;&gt;\
 &lt;&lt;errado &quot;Extintor de CO2&quot; 15&gt;&gt;Não é a melhor escolha para cartão. O &lt;&lt;g &quot;CO2&quot;&gt;&gt; abafa a chama mas não arrefece as &lt;&lt;g &quot;brasas&quot;&gt;&gt;, e o cartão pode voltar a arder.&lt;&lt;/errado&gt;&gt;\
 &lt;/div&gt;\
-&lt;div id=&quot;fb&quot; class=&quot;fb&quot; tabindex=&quot;-1&quot;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="16" name="P2c" tags="" position="725,225" size="100,100">&lt;h1&gt;Prova 2 — Onde se coloca a Leila?&lt;/h1&gt;\
+&lt;div id=&quot;fb&quot; class=&quot;fb&quot; tabindex=&quot;-1&quot;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="17" name="P2c" tags="" position="850,225" size="100,100">&lt;h1&gt;Prova 2 — Onde se coloca a Leila?&lt;/h1&gt;\
 &lt;div class=&quot;caixa-certo&quot;&gt;&lt;p&gt;Boa escolha: o extintor de &lt;&lt;= $p2agente&gt;&gt; serve para a classe A.&lt;/p&gt;&lt;/div&gt;\
 &lt;p class=&quot;pergunta&quot;&gt;A que distância do fogo se coloca a Leila?&lt;/p&gt;\
 &lt;div class=&quot;opcoes&quot;&gt;\
@@ -975,13 +1079,13 @@ setup.passosAnimados = {
 &lt;&lt;certo &quot;A 2 ou 3 metros, com a saída atrás dela&quot; &quot;P2d&quot; 5&gt;&gt;&lt;&lt;/certo&gt;&gt;\
 &lt;&lt;errado &quot;No fundo do armazém, do outro lado do fogo&quot; 15&gt;&gt;Nunca! O fogo não pode ficar entre a Leila e a saída. Se crescer, ela fica presa.&lt;&lt;/errado&gt;&gt;\
 &lt;/div&gt;\
-&lt;div id=&quot;fb&quot; class=&quot;fb&quot; tabindex=&quot;-1&quot;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="17" name="P2d" tags="" position="850,225" size="100,100">&lt;h1&gt;Prova 2 — Os 4 passos&lt;/h1&gt;\
+&lt;div id=&quot;fb&quot; class=&quot;fb&quot; tabindex=&quot;-1&quot;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="18" name="P2d" tags="" position="975,225" size="100,100">&lt;h1&gt;Prova 2 — Os 4 passos&lt;/h1&gt;\
 &lt;div class=&quot;caixa-certo&quot;&gt;&lt;p&gt;Certo: a 2 ou 3 metros, com a saída atrás dela.&lt;/p&gt;&lt;/div&gt;\
 &lt;p&gt;Agora a Leila tem de usar o extintor. Os passos estão misturados.&lt;/p&gt;\
 &lt;p class=&quot;pergunta&quot;&gt;Toca nos 4 passos pela ordem certa.&lt;/p&gt;\
 &lt;p&gt;Atenção ao &lt;&lt;g &quot;pino de segurança&quot;&gt;&gt;, ao &lt;&lt;g &quot;bocal&quot;&gt;&gt; e ao &lt;&lt;g &quot;manípulo&quot;&gt;&gt;.&lt;/p&gt;\
 &lt;&lt;ordenar &quot;P2fim&quot;&gt;&gt;\
-&lt;div id=&quot;fb&quot; class=&quot;fb&quot; tabindex=&quot;-1&quot;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="18" name="P2fim" tags="" position="975,225" size="100,100">&lt;&lt;set $fogo to 0&gt;&gt;&lt;&lt;if $passErros is 0&gt;&gt;&lt;&lt;run setup.darInsignia(&quot;Mãos firmes&quot;)&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;run setup.atualizarHUD()&gt;&gt;&lt;&lt;/if&gt;&gt;\
+&lt;div id=&quot;fb&quot; class=&quot;fb&quot; tabindex=&quot;-1&quot;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="19" name="P2fim" tags="" position="1100,225" size="100,100">&lt;&lt;set $fogo to 0&gt;&gt;&lt;&lt;if $passErros is 0&gt;&gt;&lt;&lt;run setup.darInsignia(&quot;Mãos firmes&quot;)&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;run setup.atualizarHUD()&gt;&gt;&lt;&lt;/if&gt;&gt;\
 &lt;h1&gt;Prova 2 — Fogo apagado&lt;/h1&gt;\
 &lt;&lt;figura &quot;passos&quot; 4&gt;&gt;\
 &lt;div class=&quot;caixa-certo&quot;&gt;&lt;p&gt;O fogo apaga-se. Mesmo assim, a Leila fica a vigiar o cartão durante alguns minutos: as &lt;&lt;g &quot;brasas&quot;&gt;&gt; podem voltar a acender.&lt;/p&gt;&lt;/div&gt;\
@@ -992,7 +1096,7 @@ setup.passosAnimados = {
 &lt;&lt;else&gt;&gt;\
 &lt;p&gt;Desta vez não ganhaste a insígnia «Mãos firmes». Podes tentar outra vez no fim.&lt;/p&gt;\
 &lt;&lt;/if&gt;&gt;\
-&lt;div class=&quot;opcoes&quot;&gt;&lt;&lt;button &quot;Continuar para a Prova 3&quot;&gt;&gt;&lt;&lt;goto &quot;P3&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="19" name="P3" tags="" position="1100,225" size="100,100">&lt;&lt;set $prova to 3&gt;&gt;&lt;&lt;set $fogo to 60&gt;&gt;&lt;&lt;set $cena to &quot;quadro&quot;&gt;&gt;&lt;&lt;set $errosProva to 0&gt;&gt;&lt;&lt;set $p3primeira to true&gt;&gt;&lt;&lt;run setup.atualizarHUD()&gt;&gt;\
+&lt;div class=&quot;opcoes&quot;&gt;&lt;&lt;button &quot;Continuar para a Prova 3&quot;&gt;&gt;&lt;&lt;goto &quot;P3&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="20" name="P3" tags="" position="1225,225" size="100,100">&lt;&lt;set $prova to 3&gt;&gt;&lt;&lt;set $fogo to 60&gt;&gt;&lt;&lt;set $cena to &quot;quadro&quot;&gt;&gt;&lt;&lt;set $errosProva to 0&gt;&gt;&lt;&lt;set $p3primeira to true&gt;&gt;&lt;&lt;run setup.atualizarHUD()&gt;&gt;\
 &lt;h1&gt;Prova 3 — A arrecadação&lt;/h1&gt;\
 &lt;p&gt;Já perto da meia-noite, ouve-se um estalo na arrecadação. O &lt;&lt;g &quot;quadro elétrico&quot;&gt;&gt; deita faíscas e um fumo negro e espesso começa a encher a sala, de cima para baixo. Ao lado da porta há um extintor de &lt;&lt;g &quot;CO2&quot;&gt;&gt;.&lt;/p&gt;\
 &lt;&lt;fala &quot;leila&quot;&gt;&gt;Este fumo é diferente. Desce depressa…&lt;&lt;/fala&gt;&gt;\
@@ -1002,7 +1106,7 @@ setup.passosAnimados = {
 &lt;&lt;errado &quot;Deita água no quadro elétrico&quot; 40&gt;&gt;Nunca! A água conduz a eletricidade: a Leila podia apanhar um choque elétrico.&lt;&lt;/errado&gt;&gt;\
 &lt;&lt;certo &quot;Sai da arrecadação, fecha a porta e dá o alarme&quot; &quot;P3b&quot;&gt;&gt;&lt;&lt;if $p3primeira&gt;&gt;&lt;&lt;run setup.darInsignia(&quot;Primeiro, a segurança&quot;)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/certo&gt;&gt;\
 &lt;/div&gt;\
-&lt;div id=&quot;fb&quot; class=&quot;fb&quot; tabindex=&quot;-1&quot;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="20" name="P3b" tags="" position="1225,225" size="100,100">&lt;h1&gt;Prova 3 — Sair em segurança&lt;/h1&gt;\
+&lt;div id=&quot;fb&quot; class=&quot;fb&quot; tabindex=&quot;-1&quot;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="21" name="P3b" tags="" position="100,350" size="100,100">&lt;h1&gt;Prova 3 — Sair em segurança&lt;/h1&gt;\
 &lt;div class=&quot;caixa-certo&quot;&gt;&lt;p class=&quot;fb-titulo&quot;&gt;É a decisão mais corajosa.&lt;/p&gt;&lt;p&gt;Com o fumo a encher a sala, não se combate. A porta fechada atrasa o fogo e o fumo.&lt;/p&gt;&lt;/div&gt;\
 &lt;p&gt;A Leila está na sala do restaurante. Ainda há clientes nas mesas.&lt;/p&gt;\
 &lt;p class=&quot;pergunta&quot;&gt;O que faz a seguir?&lt;/p&gt;\
@@ -1011,7 +1115,7 @@ setup.passosAnimados = {
 &lt;&lt;certo &quot;Avisa os clientes e ajuda-os a sair pela porta principal&quot; &quot;P3c&quot;&gt;&gt;&lt;&lt;/certo&gt;&gt;\
 &lt;&lt;errado &quot;Fica à porta da arrecadação, à espera de que o fogo se apague&quot; 20&gt;&gt;Não. O fumo é perigoso e espalha-se depressa. É preciso afastar as pessoas e sair.&lt;&lt;/errado&gt;&gt;\
 &lt;/div&gt;\
-&lt;div id=&quot;fb&quot; class=&quot;fb&quot; tabindex=&quot;-1&quot;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="21" name="P3c" tags="" position="100,350" size="100,100">&lt;h1&gt;Prova 3 — A chamada para o 112&lt;/h1&gt;\
+&lt;div id=&quot;fb&quot; class=&quot;fb&quot; tabindex=&quot;-1&quot;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="22" name="P3c" tags="" position="225,350" size="100,100">&lt;h1&gt;Prova 3 — A chamada para o 112&lt;/h1&gt;\
 &lt;div class=&quot;caixa-certo&quot;&gt;&lt;p&gt;Todos estão cá fora, longe da porta. Agora a Leila liga o &lt;&lt;g &quot;112&quot;&gt;&gt;.&lt;/p&gt;&lt;/div&gt;\
 &lt;p class=&quot;pergunta&quot;&gt;O que deve dizer ao telefone?&lt;/p&gt;\
 &lt;div class=&quot;opcoes&quot;&gt;\
@@ -1019,7 +1123,7 @@ setup.passosAnimados = {
 &lt;&lt;certo &quot;A morada, o que está a arder e se ainda há pessoas lá dentro&quot; &quot;P3fim&quot;&gt;&gt;&lt;&lt;/certo&gt;&gt;\
 &lt;&lt;errado &quot;Pede para chamarem o dono do restaurante&quot; 10&gt;&gt;O dono pode ser avisado depois. Primeiro, a informação de que o socorro precisa.&lt;&lt;/errado&gt;&gt;\
 &lt;/div&gt;\
-&lt;div id=&quot;fb&quot; class=&quot;fb&quot; tabindex=&quot;-1&quot;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="22" name="P3fim" tags="" position="225,350" size="100,100">&lt;&lt;set $fogo to 0&gt;&gt;&lt;&lt;run setup.atualizarHUD()&gt;&gt;\
+&lt;div id=&quot;fb&quot; class=&quot;fb&quot; tabindex=&quot;-1&quot;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="23" name="P3fim" tags="" position="350,350" size="100,100">&lt;&lt;set $fogo to 0&gt;&gt;&lt;&lt;run setup.atualizarHUD()&gt;&gt;\
 &lt;h1&gt;Prova 3 — Todos em segurança&lt;/h1&gt;\
 &lt;div class=&quot;caixa-certo&quot;&gt;&lt;p&gt;Os bombeiros chegam poucos minutos depois. Cortam a eletricidade e apagam o fogo no quadro elétrico. O Chefe Rui chega a correr e vê que todos estão bem.&lt;/p&gt;&lt;/div&gt;\
 &lt;div class=&quot;caixa-info&quot;&gt;&lt;p class=&quot;fb-titulo&quot;&gt;Lembra-te&lt;/p&gt;&lt;p&gt;Se o fumo encher a sala ou se uma das condições falhar: sai, fecha a porta, avisa as pessoas e liga 112. Diz a morada, o que está a arder e se há pessoas lá dentro.&lt;/p&gt;&lt;/div&gt;\
@@ -1029,7 +1133,7 @@ setup.passosAnimados = {
 &lt;&lt;else&gt;&gt;\
 &lt;p&gt;Desta vez não ganhaste a insígnia «Primeiro, a segurança». Podes tentar outra vez no fim.&lt;/p&gt;\
 &lt;&lt;/if&gt;&gt;\
-&lt;div class=&quot;opcoes&quot;&gt;&lt;&lt;button &quot;Ver o relatório do Chefe Rui&quot;&gt;&gt;&lt;&lt;goto &quot;Relatorio&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="23" name="Evacuar" tags="" position="350,350" size="100,100">&lt;&lt;set $evacuou.push($prova)&gt;&gt;&lt;&lt;set $fogo to 100&gt;&gt;&lt;&lt;run setup.atualizarHUD()&gt;&gt;\
+&lt;div class=&quot;opcoes&quot;&gt;&lt;&lt;button &quot;Ver o relatório do Chefe Rui&quot;&gt;&gt;&lt;&lt;goto &quot;Relatorio&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="24" name="Evacuar" tags="" position="475,350" size="100,100">&lt;&lt;set $evacuou.push($prova)&gt;&gt;&lt;&lt;set $fogo to 100&gt;&gt;&lt;&lt;run setup.atualizarHUD()&gt;&gt;\
 &lt;h1&gt;O fogo ficou demasiado grande&lt;/h1&gt;\
 &lt;&lt;fala &quot;leila&quot;&gt;&gt;Já não é seguro. Saio, fecho a porta e ligo 112.&lt;&lt;/fala&gt;&gt;\
 &lt;div class=&quot;caixa-info&quot;&gt;\
@@ -1041,7 +1145,7 @@ setup.passosAnimados = {
 &lt;&lt;if $prova is 1&gt;&gt;&lt;&lt;button &quot;Continuar para a Prova 2&quot;&gt;&gt;&lt;&lt;goto &quot;P2&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;\
 &lt;&lt;elseif $prova is 2&gt;&gt;&lt;&lt;button &quot;Continuar para a Prova 3&quot;&gt;&gt;&lt;&lt;goto &quot;P3&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;\
 &lt;&lt;else&gt;&gt;&lt;&lt;button &quot;Ver o relatório do Chefe Rui&quot;&gt;&gt;&lt;&lt;goto &quot;Relatorio&quot;&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;&lt;/if&gt;&gt;\
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="24" name="Relatorio" tags="" position="475,350" size="100,100">&lt;&lt;set $prova to 0&gt;&gt;&lt;&lt;set $cena to &quot;&quot;&gt;&gt;&lt;&lt;run setup.atualizarHUD()&gt;&gt;\
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="25" name="Relatorio" tags="" position="600,350" size="100,100">&lt;&lt;set $prova to 0&gt;&gt;&lt;&lt;set $cena to &quot;&quot;&gt;&gt;&lt;&lt;run setup.atualizarHUD()&gt;&gt;\
 &lt;h1&gt;O relatório do Chefe Rui&lt;/h1&gt;\
 &lt;&lt;if $insignias.length is 3&gt;&gt;\
 &lt;&lt;fala &quot;rui&quot;&gt;&gt;Leila, foste exemplar. Soubeste combater quando era seguro e sair quando não era. É isso que se espera de qualquer pessoa numa cozinha.&lt;&lt;/fala&gt;&gt;\
@@ -1076,9 +1180,9 @@ setup.passosAnimados = {
 &lt;/div&gt;\
 &lt;p&gt;&lt;label for=&quot;textarea-reflexao&quot;&gt;Escreve numa frase o que vais fazer de diferente:&lt;/label&gt;&lt;/p&gt;\
 &lt;&lt;textarea &quot;_reflexao&quot; &quot;&quot;&gt;&gt;\
-&lt;div class=&quot;opcoes&quot;&gt;&lt;&lt;button &quot;Jogar outra vez&quot;&gt;&gt;&lt;&lt;run Engine.restart()&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="25" name="GlossarioTexto" tags="" position="600,350" size="100,100">&lt;&lt;for _t range Object.keys(setup.glossario)&gt;&gt;\
+&lt;div class=&quot;opcoes&quot;&gt;&lt;&lt;button &quot;Jogar outra vez&quot;&gt;&gt;&lt;&lt;run Engine.restart()&gt;&gt;&lt;&lt;/button&gt;&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="26" name="GlossarioTexto" tags="" position="725,350" size="100,100">&lt;&lt;for _t range Object.keys(setup.glossario)&gt;&gt;\
 &lt;p&gt;&lt;strong&gt;&lt;&lt;= _t&gt;&gt;&lt;/strong&gt; — &lt;&lt;= setup.glossario[_t].d&gt;&gt; &lt;span class=&quot;em-ingles&quot;&gt;Em inglês: &lt;span lang=&quot;en&quot;&gt;&lt;&lt;= setup.glossario[_t].en&gt;&gt;&lt;/span&gt;.&lt;/span&gt;&lt;/p&gt;\
-&lt;&lt;/for&gt;&gt;</tw-passagedata><tw-passagedata pid="26" name="CreditosTexto" tags="" position="725,350" size="100,100">&lt;p&gt;&lt;strong&gt;Autor:&lt;/strong&gt; João Franco. Recurso criado para a unidade curricular (UC) 11128 Design Instrucional e da Aprendizagem, Universidade Aberta, 2026.&lt;/p&gt;\
+&lt;&lt;/for&gt;&gt;</tw-passagedata><tw-passagedata pid="27" name="CreditosTexto" tags="" position="850,350" size="100,100">&lt;p&gt;&lt;strong&gt;Autor:&lt;/strong&gt; João Franco. Recurso criado para a unidade curricular (UC) 11128 Design Instrucional e da Aprendizagem, Universidade Aberta, 2026.&lt;/p&gt;\
 &lt;p&gt;&lt;strong&gt;Origem:&lt;/strong&gt; remistura do recurso educacional aberto (REA) «Extintores: decidir e atuar em segurança», do mesmo autor (CC BY-NC-SA 4.0), disponível em &lt;a href=&quot;https://view.genially.com/6ae9105f053929161805bc56&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;view.genially.com (abre numa nova janela)&lt;/a&gt;.&lt;/p&gt;\
 &lt;p&gt;&lt;strong&gt;Licença:&lt;/strong&gt; Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0). Pode copiar, adaptar e traduzir para fins não comerciais, desde que indique o autor e partilhe com a mesma licença. &lt;a href=&quot;https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Ler a licença no site da Creative Commons (abre numa nova janela)&lt;/a&gt;.&lt;/p&gt;\
 &lt;p&gt;&lt;strong&gt;Fontes técnicas:&lt;/strong&gt;&lt;/p&gt;\
